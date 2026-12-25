@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>محرر ومُشغّل بايثون</title>
+<link rel="stylesheet" href="lib/codemirror.css"><link rel="stylesheet" href="lib/dracula.css">
+<script src="lib/codemirror.js"></script><script src="lib/python.js"></script><script src="lib/closebrackets.js"></script><script src="lib/matchbrackets.js"></script><script src="lib/pyodide.js"></script>
+<style>
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:#121214;color:#e4e4e7;font-family:Segoe UI,Tahoma,sans-serif}
+header,.bar,footer{background:#18181b;border-bottom:1px solid #27272a;padding:8px 14px;display:flex;gap:8px;align-items:center}
+h1{font-size:16px;margin:0}#status{color:#fbbf24;font-size:12px;margin-inline-end:auto}
+button{background:#27272a;color:#eee;border:1px solid #3f3f46;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}
+#run{background:#059669}button:disabled{background:#3f3f46;cursor:default}
+main{flex:1;display:flex;min-height:0}section{flex:1;display:flex;flex-direction:column;min-width:0}
+.bar{justify-content:space-between;font-size:12px}.ed{flex:1;min-height:0;direction:ltr}
+.CodeMirror{height:100%;font:14px/1.6 Consolas,monospace}
+#out{flex:1;overflow:auto;padding:14px;font:14px/1.6 Consolas,monospace;white-space:pre-wrap;direction:ltr;text-align:left}
+.error{color:#f87171}.system{color:#71717a;direction:rtl;text-align:right}
+footer input{flex:1;background:#121214;color:#eee;border:1px solid #3f3f46;border-radius:6px;padding:6px}
+@media(max-width:800px){main{flex-direction:column}section{min-height:0}header{flex-wrap:wrap}h1{font-size:14px}.bar span:last-child:not(button){display:none}#clearOut{display:inline-block!important}body{padding-top:env(safe-area-inset-top)}}
+</style></head><body>
+<header><h1>محرر بايثون</h1><span id="status">جاري تحميل محرك Python 3...</span>
+<button id="run" disabled>▶ تشغيل (Run)</button><button id="save">تحميل (.py)</button><button id="clear">مسح</button></header>
+<main><section><div class="bar"><span>main.py</span><span>Ctrl + Enter للتشغيل</span></div><div class="ed"><textarea id="code"></textarea></div></section>
+<section><div class="bar"><span>شاشة المخرجات</span><button id="clearOut">مسح المخرجات</button></div><div id="out"></div>
+<footer><span>مدخلات (input):</span><input id="stdin" placeholder="اختياري"></footer></section></main>
+<script src="app.js"></script></body></html>
